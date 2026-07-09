@@ -1,0 +1,29 @@
+【防具 CSV 打开说明】
+
+一、应该打开哪个文件？
+  优先：scraper\wiki_armor_db.csv
+  若主文件被 Excel 占用、爬虫会改写到：
+  scraper\wiki_armor_db.partial.csv
+  两个文件内容应一致；partial 往往是 Excel 锁文件时的备份。
+
+二、预期行数（2026-07-08 已续爬完成）
+  表头 1 行 + 数据 558 行 = 共 559 行（四部位全量）
+  部位分布：头部 164 / 躯干 201 / 臂部 90 / 腿部 103
+  若行数不对，先关闭 Excel 再运行：
+    cd scraper
+    python scrape_armor.py --resume
+
+三、Excel 显示空白或无数据？
+  1. 先完全关闭 Excel（含后台进程），再重新打开 CSV。
+  2. 爬虫写入时若 Excel 正打开该文件，会导致 PermissionError，
+     主文件可能变空或只有表头；完整数据在 .partial.csv 或 scrape_checkpoint.json。
+  3. 用 Excel 打开时选 UTF-8 编码：
+     「数据」→「从文本/CSV」→ 选 wiki_armor_db.csv → 文件原始格式选「65001: Unicode (UTF-8)」。
+  4. 文件已带 UTF-8 BOM，一般双击即可正常显示中文列名。
+
+四、不要用 Cursor/Excel 同时占用文件
+  爬取过程中请勿用 Excel 打开 wiki_armor_db.csv。
+  查看进度可看 scrape_progress.json。
+
+五、项目主数据
+  根目录 armor_db.csv 与 scraper 输出无关，本说明不涉及该文件。

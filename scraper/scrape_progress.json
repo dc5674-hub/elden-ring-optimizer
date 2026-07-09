@@ -1,0 +1,13 @@
+{
+  "total": 558,
+  "success": 558,
+  "failed": 0,
+  "by_part": {
+    "头部": 164,
+    "躯干": 201,
+    "臂部": 90,
+    "腿部": 103
+  },
+  "output": "C:\\Users\\10210\\Desktop\\elden_ring_optimizer\\scraper\\wiki_armor_db.csv",
+  "errors": {}
+}
